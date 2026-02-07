@@ -1,7 +1,6 @@
 package com.vivarepublica.loginsdk.foundation
 
 import android.os.Build
-import androidx.annotation.ChecksSdkIntAtLeast
 import com.vivarepublica.loginsdk.BuildConfig
 
 object Constants {

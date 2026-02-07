@@ -12,9 +12,9 @@ internal fun appVersion(context: Context): String {
     val packageManager = context.packageManager
     return runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.getPackageInfo(packageName(context), PackageManager.PackageInfoFlags.of(0)).versionName
+            packageManager.getPackageInfo(packageName(context), PackageManager.PackageInfoFlags.of(0)).versionName.orEmpty()
         } else {
-            @Suppress("DEPRECATION") packageManager.getPackageInfo(packageName(context), 0).versionName
+            @Suppress("DEPRECATION") packageManager.getPackageInfo(packageName(context), 0).versionName.orEmpty()
         }
     }.getOrDefault("")
 }
@@ -29,7 +29,7 @@ internal fun isTossInstalled(context: Context): Boolean {
             @Suppress("DEPRECATION") packageManager.getPackageInfo(Constants.TOSS_PACKAGE_NAME, 0)
         }
         true
-    } catch (e: PackageManager.NameNotFoundException) {
+    } catch (_: PackageManager.NameNotFoundException) {
         false
     }
 }

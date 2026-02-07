@@ -20,7 +20,7 @@ fun Uri?.toTossLoginResult(): TossLoginResult {
 
     val authCode = getQueryParameter("code")
     if (authCode.isNullOrEmpty().not()) {
-        return TossLoginResult.Success(authCode!!)
+        return TossLoginResult.Success(authCode)
     }
 
     val errorCode = getQueryParameter("error") ?: "unknown"
