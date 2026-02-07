@@ -1,8 +1,8 @@
 package com.vivarepublica.loginsdk.foundation
 
 internal object TossUrl {
-    val scheme = "supertoss"
-    val serviceScheme = "servicetoss"
-    val redirectScheme = "toss"
-    val playStoreUrl = "market://details?id=viva.republica.toss"
+    const val SCHEME = "supertoss"
+    const val SERVICE_SCHEME = "servicetoss"
+    const val REDIRECT_SCHEME = "toss"
+    const val PLAY_STORE_URL = "market://details?id=viva.republica.toss"
 }
