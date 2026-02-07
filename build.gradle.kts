@@ -22,11 +22,11 @@ subprojects {
                     mapOf(
                         "indent_size" to "4",
                         "continuation_indent_size" to "4",
+                        "ktlint_standard_no-wildcard-imports" to "disabled",
                     )
                 )
             trimTrailingWhitespace()
             endWithNewline()
-            licenseHeaderFile(rootProject.file("spotless/copyright.kt"))
         }
         kotlinGradle {
             target("**/*.kts")
@@ -40,10 +40,6 @@ subprojects {
                 )
             trimTrailingWhitespace()
             endWithNewline()
-            licenseHeaderFile(
-                rootProject.file("spotless/copyright.kt"),
-                "(^(?![\\/ ]\\*).*$)"
-            )
         }
     }
 }

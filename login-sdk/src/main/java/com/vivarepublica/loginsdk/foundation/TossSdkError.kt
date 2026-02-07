@@ -8,5 +8,5 @@ open class TossSdkError(
 data class LoginError(
     override val code: String,
     override val message: String,
-    val url: String?
+    val url: String?,
 ) : TossSdkError(code, message)

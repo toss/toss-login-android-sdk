@@ -17,9 +17,11 @@ class TestActivity : ComponentActivity() {
             is TossLoginResult.Success -> {
                 binding.txtTossLogin.text = "Success: ${result.authCode}"
             }
+
             is TossLoginResult.Error -> {
                 binding.txtTossLogin.text = "Error: ${result.error.message}"
             }
+
             is TossLoginResult.Cancelled -> {
                 binding.txtTossLogin.text = "Cancelled"
             }

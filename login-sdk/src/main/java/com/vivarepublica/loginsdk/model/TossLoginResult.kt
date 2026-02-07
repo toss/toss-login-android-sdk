@@ -9,11 +9,9 @@ sealed class TossLoginResult {
     data class Success(val authCode: String) : TossLoginResult()
     data class Error(val error: TossSdkError) : TossLoginResult()
     object Cancelled : TossLoginResult()
-
 }
 
 fun Uri?.toTossLoginResult(): TossLoginResult {
-
     if (this == null) {
         return TossLoginResult.Error(LoginError("uri is null", "uri is null", "null"))
     }

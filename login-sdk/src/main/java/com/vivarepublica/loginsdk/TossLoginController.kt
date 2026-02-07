@@ -8,8 +8,7 @@ import com.vivarepublica.loginsdk.foundation.isTossInstalled
 
 object TossLoginController {
 
-    fun isLoginAvailable(context: Context): Boolean =
-        isTossInstalled(context)
+    fun isLoginAvailable(context: Context): Boolean = isTossInstalled(context)
 
     fun moveToPlayStore(context: Context) {
         val intent = Intent(Intent.ACTION_VIEW, TossUrl.PLAY_STORE_URL.toUri())

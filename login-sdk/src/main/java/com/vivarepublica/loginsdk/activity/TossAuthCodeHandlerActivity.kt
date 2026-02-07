@@ -23,12 +23,15 @@ class TossAuthCodeHandlerActivity : ComponentActivity() {
         if (loginUrl != null) {
             isLauncher = true
 
-            onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    setResult(RESULT_CANCELED)
-                    finish()
-                }
-            })
+            onBackPressedDispatcher.addCallback(
+                this,
+                object : OnBackPressedCallback(true) {
+                    override fun handleOnBackPressed() {
+                        setResult(RESULT_CANCELED)
+                        finish()
+                    }
+                },
+            )
 
             if (savedInstanceState != null) {
                 waitingForResult = savedInstanceState.getBoolean(KEY_WAITING_FOR_RESULT, false)
@@ -70,27 +73,28 @@ class TossAuthCodeHandlerActivity : ComponentActivity() {
 
     companion object {
         private const val KEY_WAITING_FOR_RESULT = "waiting_for_result"
+
         @Volatile
         internal var pendingResult: TossLoginResult? = null
     }
 }
 
-private fun createResultIntent(result: TossLoginResult): Intent {
-    return Intent().apply {
-        when (result) {
-            is TossLoginResult.Success -> {
-                putExtra(TossLoginContract.EXTRA_AUTH_CODE, result.authCode)
+private fun createResultIntent(result: TossLoginResult): Intent = Intent().apply {
+    when (result) {
+        is TossLoginResult.Success -> {
+            putExtra(TossLoginContract.EXTRA_AUTH_CODE, result.authCode)
+        }
+
+        is TossLoginResult.Error -> {
+            putExtra(TossLoginContract.EXTRA_ERROR_CODE, result.error.code)
+            putExtra(TossLoginContract.EXTRA_ERROR_MESSAGE, result.error.message)
+            if (result.error is LoginError) {
+                putExtra(TossLoginContract.EXTRA_ERROR_URI, result.error.url)
             }
-            is TossLoginResult.Error -> {
-                putExtra(TossLoginContract.EXTRA_ERROR_CODE, result.error.code)
-                putExtra(TossLoginContract.EXTRA_ERROR_MESSAGE, result.error.message)
-                if (result.error is LoginError) {
-                    putExtra(TossLoginContract.EXTRA_ERROR_URI, result.error.url)
-                }
-            }
-            is TossLoginResult.Cancelled -> {
-                // No extras needed
-            }
+        }
+
+        is TossLoginResult.Cancelled -> {
+            // No extras needed
         }
     }
 }
